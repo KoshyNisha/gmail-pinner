@@ -1,11 +1,24 @@
 {
   "manifest_version": 3,
-  "name": "Gmail Pinner",
-  "version": "1.0",
+  "name": "Pin Emails for Gmail",
+  "version": "1.0.0",
+  "description": "Pin important emails in Gmail so they're always one click away.",
   "permissions": ["storage"],
-  "content_scripts": [{
-    "matches": ["https://mail.google.com/*"],
-    "js": ["content.js"],
-    "css": ["stylesheet.css"]
-  }]
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pin Emails for Gmail"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

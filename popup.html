@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Pin Emails for Gmail</title>
+  <style>
+    body { width: 300px; margin: 0; padding: 16px; font: 13px/1.4 Roboto, Arial, sans-serif; color: #202124; }
+    h1 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+    p.sub { margin: 0 0 12px; color: #5f6368; }
+    label { display: block; padding: 10px 12px; margin-bottom: 8px; border: 1px solid #dadce0; border-radius: 8px; cursor: pointer; }
+    label:hover { background: #f8f9fa; }
+    label.selected { border-color: #1a73e8; background: rgba(26, 115, 232, 0.07); }
+    label b { display: block; margin-bottom: 2px; font-weight: 500; }
+    label span { color: #5f6368; font-size: 12px; }
+    input { float: right; margin: 2px 0 0 8px; }
+  </style>
+</head>
+<body>
+  <h1>Pin Emails for Gmail</h1>
+  <p class="sub">How should pinned emails be shown?</p>
+
+  <label>
+    <input type="radio" name="mode" value="floating">
+    <b>Floating button</b>
+    <span>A small button in the corner that opens your pinned emails.</span>
+  </label>
+
+  <label>
+    <input type="radio" name="mode" value="above">
+    <b>Bar above the inbox</b>
+    <span>A pinned section above your email list.</span>
+  </label>
+
+  <script src="popup.js"></script>
+</body>
+</html>
