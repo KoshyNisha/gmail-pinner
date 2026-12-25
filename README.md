@@ -2,7 +2,7 @@
 
 A Chrome extension that lets you pin important emails in Gmail so they're always one click away, no matter how far down your inbox they drift.
 
-**[Install from the Chrome Web Store](ADD-YOUR-STORE-LINK-HERE)** · **[Privacy policy](ADD-YOUR-PRIVACY-POLICY-LINK-HERE)**
+**[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/gjpogfppilgbjidkdekdgmkjjanbcocm?utm_source=item-share-cb)** · **[Privacy policy](https://docs.google.com/document/d/1XRVH5nGyUv5py_pO_wshFzq7xvhjyyOUdWyuZhROds4/edit?usp=sharing)**
 
 ![Pinned emails in a floating panel](store-assets/screenshot-1-floating-1280x800.png)
 
