@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pin Emails for Gmail",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pin important emails in Gmail so they're always one click away.",
   "permissions": ["storage"],
   "content_scripts": [

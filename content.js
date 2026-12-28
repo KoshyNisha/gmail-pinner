@@ -1,4 +1,4 @@
-const DEBUG = false; 
+const DEBUG = false; // set to false (or delete the dbg lines) before publishing
 function dbg(...args) { if (DEBUG) console.log('Gmail Pinner:', ...args); }
 
 const BAR_ID = 'gp-bar';
@@ -426,12 +426,37 @@ function renderBar() {
   }
 }
 
+// ---------- light / dark theme ----------
+// Gmail's theme is separate from the operating system's, so look at what Gmail
+// actually draws: the first solid background behind the email list.
+function isDarkTheme() {
+  const main = document.querySelector('div[role="main"]') || document.body;
+  for (let el = main; el; el = el.parentElement) {
+    const n = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+    const alpha = n.length > 3 ? n[3] : 1;
+    if (n.length >= 3 && alpha > 0.5) {
+      return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / 255 < 0.45;
+    }
+  }
+  // No solid background found (e.g. a photo theme): judge by the text color instead
+  const t = (getComputedStyle(main).color.match(/[\d.]+/g) || []).map(Number);
+  return t.length >= 3 && (0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2]) / 255 > 0.6;
+}
+
+function applyTheme() {
+  const theme = isDarkTheme() ? 'dark' : 'light';
+  if (document.documentElement.dataset.gpTheme !== theme) {
+    document.documentElement.dataset.gpTheme = theme;
+  }
+}
+
 // ---------- main sync ----------
 
 function syncNow() {
   if (!accountReady()) return;
   observer.disconnect();
   try {
+    applyTheme();
     const rows = getRows();
     let changed = false;
 
